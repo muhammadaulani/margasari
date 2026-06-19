@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Resmi & UMKM Kelurahan Margasari</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <nav class="bg-blue-700 text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-landmark"></i> Margasari
+            </a>
+            <div class="space-x-6 flex items-center">
+                <a href="#beranda" class="hover:text-blue-200 transition">Beranda</a>
+                <a href="#profil" class="hover:text-blue-200 transition">Profil</a>
+                <a href="#umkm" class="bg-yellow-500 text-blue-900 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-400 transition">Direktori UMKM</a>
+                <a href="admin.html" target="_blank" class="text-blue-300 hover:text-white transition ml-2 text-sm" title="Ruang Kendali Admin">
+                    <i class="fa-solid fa-gear"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="beranda" class="relative bg-cover bg-center bg-no-repeat text-white py-24 px-6 text-center overflow-hidden" style="background-image: url('kantor-kelurahan.jpg');">
+        <div class="absolute inset-0 bg-blue-950/50"></div>
+        
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <span class="bg-blue-600/40 text-blue-200 border border-blue-400/30 text-sm font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider">Selamat Datang</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold mt-6 mb-6 leading-tight">Portal Resmi & Pusat UMKM Kelurahan Margasari</h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-8 font-light max-w-2xl mx-auto">Mendorong kemandirian ekonomi warga melalui digitalisasi potensi lokal dan pelayanan publik yang transparan.</p>
+            <a href="#umkm" class="bg-yellow-500 text-blue-950 font-bold px-8 py-4 rounded-xl shadow-lg shadow-yellow-500/20 hover:bg-yellow-400 transition transform hover:-translate-y-1 inline-block">
+                <i class="fa-solid fa-store mr-2"></i> Lihat Produk UMKM Warga
+            </a>
+        </div>
+    </header>
+
+    <section id="profil" class="py-16 container mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 border-b-4 border-blue-600 pb-2 inline-block">Tentang Margasari</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Kelurahan Margasari merupakan salah satu wilayah strategis dengan semangat gotong royong yang tinggi. Kami berkomitmen untuk terus memajukan kesejahteraan masyarakat baik dari sektor pelayanan maupun penguatan economy kreatif.
+                </p>
+                
+                <div class="grid grid-cols-3 gap-4 mt-6">
+                    <button onclick="tampilkanDetailStatistik('rw')" class="bg-white p-4 rounded-xl shadow-sm text-center border border-gray-100 hover:border-blue-500 hover:shadow-md transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <h3 class="text-2xl font-bold text-blue-600" id="stat-rw-count">0</h3>
+                        <p class="text-xs text-gray-500 uppercase mt-1">Rukun Warga (RW)</p>
+                    </button>
+                    <button onclick="tampilkanDetailStatistik('rt')" class="bg-white p-4 rounded-xl shadow-sm text-center border border-gray-100 hover:border-blue-500 hover:shadow-md transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <h3 class="text-2xl font-bold text-blue-600" id="stat-rt-count">0</h3>
+                        <p class="text-xs text-gray-500 uppercase mt-1">Rukun Tetangga (RT)</p>
+                    </button>
+                    <a href="#umkm" onclick="filterUMKM('semua')" class="bg-white p-4 rounded-xl shadow-sm text-center border border-gray-100 hover:border-blue-500 hover:shadow-md transition block cursor-pointer">
+                        <h3 class="text-2xl font-bold text-blue-600" id="stat-umkm-count">0</h3>
+                        <p class="text-xs text-gray-500 uppercase mt-1">UMKM Aktif</p>
+                    </a>
+                </div>
+
+                <div id="detail-statistik-container" class="hidden mt-6 bg-blue-50 p-5 rounded-2xl border border-blue-100 transition-all duration-300">
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 id="detail-statistik-title" class="font-bold text-blue-900 text-lg">Daftar Keterangan</h4>
+                        <button onclick="tutupDetailStatistik()" class="text-gray-400 hover:text-gray-600 text-sm"><i class="fa-solid fa-xmark"></i> Tutup</button>
+                    </div>
+                    <div id="detail-statistik-content" class="grid grid-cols-2 gap-2 text-sm text-gray-700 max-h-48 overflow-y-auto pr-2">
+                        </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 md:sticky md:top-24">
+                <h3 class="text-xl font-bold mb-4 text-gray-800"><i class="fa-solid fa-bullhorn text-blue-600 mr-2"></i>Pengumuman Kelurahan</h3>
+                <div class="space-y-4">
+                    <div class="flex gap-4 items-start pb-4 border-b border-gray-100">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded">Info</span>
+                        <p class="text-sm text-gray-600 font-medium">Pendaftaran sertifikasi Halal Gratis (SEHATI) untuk UMKM Margasari kembali dibuka!</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded">Agenda</span>
+                        <p class="text-sm text-gray-600 font-medium">Bazar UMKM Tingkat Kecamatan akhir bulan ini. Harap pelaku usaha mempersiapkan produknya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="umkm" class="bg-gray-100 py-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-3">Etalase UMKM Margasari</h2>
+                <p class="text-gray-600">Dukung produk lokal! Belanja langsung ke produsen tanpa perantara melalui kontak WhatsApp yang tersedia.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="filter-container">
+                <button onclick="filterUMKM('semua')" class="btn-filter bg-blue-600 text-white px-5 py-2 rounded-full font-medium text-sm shadow transition">Semua</button>
+                <button onclick="filterUMKM('kuliner')" class="btn-filter bg-white text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full font-medium text-sm shadow transition">Kuliner</button>
+                <button onclick="filterUMKM('kriya')" class="btn-filter bg-white text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full font-medium text-sm shadow transition">Kerajinan/Kriya</button>
+                <button onclick="filterUMKM('fashion')" class="btn-filter bg-white text-gray-600 hover:bg-gray-200 px-5 py-2 rounded-full font-medium text-sm shadow transition">Fashion</button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8" id="umkm-grid">
+                </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 px-6">
+        <div class="container mx-auto grid md:grid-cols-2 gap-8 border-b border-gray-800 pb-8">
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">Kontak Kelurahan</h4>
+                <p class="text-sm mb-2"><i class="fa-solid fa-location-dot mr-2"></i> Jl. Raya Margasari No. 123, Kec. Margasari</p>
+                <p class="text-sm mb-2"><i class="fa-solid fa-phone mr-2"></i> (021) 1234-5678</p>
+                <p class="text-sm"><i class="fa-solid fa-envelope mr-2"></i> info@margasari.kel.id</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">Jam Operasional</h4>
+                <p class="text-sm">Senin - Kamis : 08.00 - 15.30 WIB</p>
+                <p class="text-sm mt-1">Jumat : 08.00 - 16.00 WIB</p>
+                <p class="text-sm mt-1 text-red-400">Sabtu & Minggu : Tutup</p>
+            </div>
+        </div>
+        <div class="text-center text-xs mt-8">
+            &copy; 2026 Kelurahan Margasari. All Rights Reserved. Built with ❤️ untuk UMKM Maju.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

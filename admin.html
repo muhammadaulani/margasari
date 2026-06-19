@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Kelurahan Margasari</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+    <div id="login-screen" class="fixed inset-0 bg-blue-900 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-2xl shadow-xl max-w-sm w-full text-center">
+            <i class="fa-solid fa-lock text-4xl text-blue-600 mb-4"></i>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Login Admin</h2>
+            <p class="text-sm text-gray-500 mb-6">Masukkan password untuk masuk ke ruang kendali website.</p>
+            <form onsubmit="cekLogin(event)">
+                <input type="password" id="passwordInput" required class="w-full px-4 py-2.5 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm text-center mb-4" placeholder="Masukkan Password">
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl transition text-sm shadow">Masuk Dashboard</button>
+            </form>
+            <p id="login-error" class="text-red-500 text-xs mt-3 hidden">Password salah! Silakan coba lagi.</p>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="hidden">
+        <nav class="bg-gray-900 text-white px-6 py-4 flex justify-between items-center shadow-md">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-sliders text-xl text-yellow-500"></i>
+                <span class="font-bold text-lg tracking-wide">Margasari Central Control</span>
+            </div>
+            <a href="index.html" class="bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs px-4 py-2 rounded-lg transition">
+                <i class="fa-solid fa-arrow-left mr-1"></i> Lihat Website Utama
+            </a>
+        </nav>
+
+        <div class="container mx-auto p-6 grid lg:grid-cols-3 gap-8">
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h3 class="font-bold text-gray-900 mb-4 border-b pb-2"><i class="fa-solid fa-users text-blue-600 mr-2"></i>Tambah / Input RW Baru</h3>
+                    <form onsubmit="tambahRW(event)" class="space-y-3">
+                        <input type="text" id="inputRWText" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Contoh: RW 01 - Bpk. Ahmad">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-xl text-sm transition">Tambah RW</button>
+                    </form>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                    <h3 class="font-bold text-gray-900 mb-4 border-b pb-2"><i class="fa-solid fa-user-group text-blue-600 mr-2"></i>Tambah / Input RT Baru</h3>
+                    <form onsubmit="tambahRT(event)" class="space-y-3">
+                        <input type="text" id="inputRTText" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Contoh: RT 01 / RW 01">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-xl text-sm transition">Tambah RT</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                <h3 class="font-bold text-gray-900 mb-4 border-b pb-2"><i class="fa-solid fa-store text-blue-600 mr-2"></i>Formulir Input Data UMKM Baru</h3>
+                <form id="umkmForm" onsubmit="simpanUMKMBaru(event)">
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Usaha / Produk</label>
+                            <input type="text" id="inputNama" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Kripik Singkong Gurih">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Pemilik</label>
+                            <input type="text" id="inputPemilik" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Ibu Siti">
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">Kategori</label>
+                            <select id="inputKategori" class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                                <option value="kuliner">Kuliner</option>
+                                <option value="fashion">Fashion</option>
+                                <option value="kriya">Kerajinan/Kriya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">No. WhatsApp (Awali 62)</label>
+                            <input type="number" id="inputWA" required class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="62812345678">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Deskripsi Produk</label>
+                        <textarea id="inputDeskripsi" required rows="2" class="w-full px-4 py-2 border rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" placeholder="Jelaskan keunggulan produk..."></textarea>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Upload Foto Produk</label>
+                        <input type="file" id="inputGambar" accept="image/*" required class="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition text-sm shadow">Simpan & Publikasikan Data</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="container mx-auto p-6 grid lg:grid-cols-3 gap-8">
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200">
+                <h4 class="font-bold text-sm text-gray-800 mb-3 flex justify-between"><span>List RW saat ini</span> <button onclick="resetRW()" class="text-red-500 text-xs">Reset Total</button></h4>
+                <div id="list-rw-admin" class="space-y-1 max-h-40 overflow-y-auto text-xs"></div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200">
+                <h4 class="font-bold text-sm text-gray-800 mb-3 flex justify-between"><span>List RT saat ini</span> <button onclick="resetRT()" class="text-red-500 text-xs">Reset Total</button></h4>
+                <div id="list-rt-admin" class="space-y-1 max-h-40 overflow-y-auto text-xs"></div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-200">
+                <h4 class="font-bold text-sm text-gray-800 mb-3">List Produk UMKM Aktif</h4>
+                <div id="list-umkm-admin" class="space-y-2 max-h-40 overflow-y-auto text-xs"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
